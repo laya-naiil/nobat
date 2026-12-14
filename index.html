@@ -5,57 +5,85 @@
 <title>لعیا | ناخن سمنان - رزرو نوبت</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="رزرو نوبت کاشت، ترمیم، ژلیش و لمینت ناخن در سمنان">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf6f4;--card:#fff;--tx:#2a2124;--mu:#85747a;--ac:#c2547a;--ac2:#f7e4eb;--bd:#eddde3}
-@media(prefers-color-scheme:dark){:root{--bg:#1d1719;--card:#272024;--tx:#f3eaed;--mu:#aa99a0;--ac:#e57ba0;--ac2:#3b2630;--bd:#3b3036}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.9}
-.w{max-width:680px;margin:0 auto;padding:16px}h1{font-size:24px;margin:8px 0 0}h2{font-size:17px;margin:0 0 8px}
-.mu{color:var(--mu);font-size:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
-.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.chip:disabled{opacity:.35;cursor:default}
-input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin:4px 0 10px}
-label{font-size:14px;color:var(--mu)}.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%;display:block;text-align:center;text-decoration:none}
-.btn.s{background:var(--ac2);color:var(--ac);margin-top:8px}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.box{background:var(--ac2);border-radius:12px;padding:12px;margin-top:10px;font-size:14px;white-space:pre-wrap}
+:root{--bg:#fdf5f7;--card:#fff;--tx:#2b2226;--mu:#8a7880;--ac:#c2547a;--ac2:#fbe6ee;--bd:#f1dfe6;--g1:#f9d5e2;--g2:#fdf5f7}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1619;--card:#272024;--tx:#f5ecef;--mu:#b0a0a7;--ac:#e8809f;--ac2:#3b2630;--bd:#3b3036;--g1:#3a2430;--g2:#1c1619}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+.hero{background:linear-gradient(180deg,var(--g1),var(--g2));text-align:center;padding:28px 16px 8px}
+.logo{width:150px;height:150px;border-radius:20px;object-fit:contain;background:#fff;box-shadow:0 4px 18px rgba(194,84,122,.25)}
+.lg{width:84px;height:84px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:linear-gradient(135deg,#e8809f,#c2547a);color:#fff;font-size:34px;font-weight:800;box-shadow:0 4px 16px rgba(194,84,122,.3)}
+h1{font-size:25px;margin:10px 0 0;font-weight:800}.tag{color:var(--mu);font-size:14px}
+.hand{max-width:300px;margin:14px auto 0;display:block}
+.w{max-width:680px;margin:0 auto;padding:0 16px 30px}h2{font-size:17px;margin:0 0 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 2px 14px rgba(194,84,122,.07)}
+.mu{color:var(--mu);font-size:13px}.st{font-size:14px;font-weight:600;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.chip:disabled{opacity:.3;cursor:default}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);margin:4px 0 10px}
+label{font-size:14px;color:var(--mu)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.btns .btn{flex:1;min-width:110px}.btn.o{background:var(--ac2);color:var(--ac)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.box{background:var(--ac2);border-radius:12px;padding:12px;margin-top:10px;font-size:13px;white-space:pre-wrap}
+.ft{text-align:center;margin-top:20px}.ft .btns{justify-content:center}
 </style>
 </head>
-<body><div class="w">
-<h1>لعیا | ناخن سمنان</h1>
-<div class="mu">کاشت | ترمیم | ژلیش | لمینت — سمنان</div>
+<body>
+<div class="hero">
+ <div id="lg"></div><h1 id="nm"></h1><div class="tag" id="tg"></div>
+ <svg class="hand" viewBox="0 0 300 90" aria-hidden="true">
+  <defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <g id="nails"></g></svg>
+</div>
+<div class="w">
 
 <div class="card" id="galc" hidden><h2>نمونه‌کارها</h2><div class="gal" id="gal"></div></div>
 
 <div class="card"><h2>رزرو نوبت</h2>
-<div class="mu">۱) نوع کار</div><div class="chips" id="svc"></div>
-<div class="mu" style="margin-top:12px">۲) روز</div><div class="chips" id="days"></div>
-<div class="mu" style="margin-top:12px">۳) ساعت</div><div class="chips" id="slots"></div>
-<div style="margin-top:14px"><label>نام و نام خانوادگی</label><input id="fn">
+<div class="st">۱) نوع کار</div><div class="chips" id="svc"></div>
+<div class="st">۲) روز</div><div class="chips" id="days"></div>
+<div class="st">۳) ساعت</div><div class="chips" id="slots"></div>
+<div style="margin-top:16px"><label>نام و نام خانوادگی</label><input id="fn">
 <label>شماره تماس</label><input id="fp" type="tel" dir="ltr" style="text-align:right">
 <label>توضیحات (مدل دلخواه، وضعیت ناخن فعلی)</label><textarea id="ft" rows="3"></textarea>
-<button class="btn" id="go">ارسال درخواست نوبت در دایرکت</button>
-<div class="mu" style="margin-top:8px">متن رزرو کپی می‌شود و دایرکت اینستاگرام باز می‌شود. متن را بچسبانید، عکس مدل یا ناخن خودتان را کنارش بگذارید و ارسال کنید. نوبت بعد از تأیید در دایرکت قطعی می‌شود.</div>
+<div class="st">ارسال درخواست نوبت از طریق:</div><div class="btns" id="bk"></div>
+<div class="mu" style="margin-top:8px">متن رزرو آماده می‌شود. عکس مدل دلخواه یا ناخن خودتان را کنار پیام بفرستید. نوبت‌ها یک روز قبل، بعد از بررسی برنامه‌ی قطعی برق، تأیید می‌شوند.</div>
 <div class="box" id="out" hidden></div></div></div>
 
 <div class="card"><h2>مشاوره</h2>
 <label>چه کاری می‌خواهید؟ (مدل، شکل، رنگ، سؤال)</label><textarea id="ct" rows="3"></textarea>
-<button class="btn s" id="cg">ارسال برای مشاوره در دایرکت</button></div>
-<a class="btn s" id="ig" target="_blank" rel="noopener">پیوی اینستاگرام</a>
+<div class="st">ارسال برای مشاوره از طریق:</div><div class="btns" id="cs"></div></div>
+
+<div class="ft"><div class="mu">ارتباط با ما</div><div class="btns" id="ft2"></div></div>
 </div>
 <script>
-/* ===== تنظیمات: فقط این بخش را عوض کنید ===== */
-const IG='laya.naiil';
-const SERVICES=[{n:'کاشت',m:150},{n:'ترمیم',m:90},{n:'ژلیش',m:60},{n:'لمینت',m:60},{n:'ریموو',m:30}]; // m = دقیقه، مضرب ۳۰
-// ساعت‌های کاری هر روز هفته: 0=یکشنبه 1=دوشنبه 2=سه‌شنبه 3=چهارشنبه 4=پنجشنبه 5=جمعه 6=شنبه
-const WEEK={0:[['09:00','12:00'],['14:00','16:00']],1:[['09:00','12:00'],['14:00','16:00']],2:[['09:00','12:00'],['14:00','16:00']],3:[['09:00','12:00'],['14:00','16:00']],4:[['09:00','12:00'],['14:00','16:00']],5:[],6:[['09:00','12:00'],['14:00','16:00']]};
-// روز خاص (جایگزین برنامه هفتگی). [] یعنی تعطیل. تاریخ میلادی: سال-ماه-روز
+/* ============ تنظیمات: فقط این بخش را عوض کنید ============ */
+const NAME='لعیا | ناخن سمنان';          // اسم سایت
+const TAGLINE='کاشت | ترمیم | ژلیش | لمینت — سمنان';
+const LOGO='logo.png';                    // اسم فایل لوگو یا خالی برای حرف اول اسم
+const LOGO_LETTER='ل';
+// راه‌های ارتباط: هر کدام را که ندارید خالی بگذارید تا دکمه‌اش نیاید
+const SMS='';       // شماره پیامک، مثل '09121234567'
+const BALE='laya_zoli';      // آیدی بله، بدون @
+const EITAA='';     // آیدی ایتا، بدون @
+const IG='laya.naiil'; // آیدی اینستاگرام، بدون @ (در پایین صفحه و برای رزرو)
+const SHOWTIME=false;   // true = مدت هر کار روی دکمه نوشته شود
+const MAXDAY=2;         // حداکثر نوبت در هر روز
+const SERVICES=[{n:'کاشت',m:180},{n:'ترمیم',m:120},{n:'کاور ناخن',m:90},{n:'لمینت',m:90},{n:'ژلیش',m:60},{n:'مانیکور',m:60},{n:'ریموو',m:40}]; // m = مدت به دقیقه
+// ساعت‌های هر روز هفته: 0=یکشنبه 1=دوشنبه 2=سه‌شنبه 3=چهارشنبه 4=پنجشنبه 5=جمعه 6=شنبه
+const WEEK={0:[['09:00','14:00']],1:[['09:00','14:00']],2:[['09:00','14:00']],3:[['09:00','14:00']],4:[['09:00','14:00']],5:[],6:[['09:00','14:00']]};
+// روز خاص (جایگزین برنامه هفتگی). [] یعنی تعطیل. تاریخ میلادی سال-ماه-روز
 const OVER={/* '2026-12-25':[], '2026-12-26':[['10:00','13:00']] */};
 // ساعت‌های بسته (مثلا خاموشی)
 const BLOCK={/* '2026-12-20':[['14:00','16:00']] */};
-// نوبت‌های رزروشده: تاریخ، ساعت شروع، مدت به دقیقه
+// نوبت‌های رزروشده: روز، ساعت شروع، مدت به دقیقه
 const BOOKED=[/* {d:'2026-12-20',s:'09:00',m:90} */];
-// عکس‌های نمونه‌کار: اسم فایل‌هایی که توی همین مخزن آپلود کردید
-const PHOTOS=[/* 'n1.jpg','n2.jpg' */];
-/* ========================================== */
+// عکس نمونه‌کار: اسم فایل‌هایی که در همین مخزن آپلود کردید
+const PHOTOS=[/* 'n1.jpg','n2.jpg','n3.jpg' */];
+// رنگ لاک‌های تزئینی بالای صفحه
+const NAILCOLORS=['#e8809f','#c2547a','#f4c2d3','#9b2c55','#f7a8c0'];
+/* ======================================================== */
 const $=id=>document.getElementById(id),fa=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const tm=s=>{const[a,b]=s.split(':');return +a*60+ +b},hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -64,27 +92,38 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 let svc=0,day=null,slot=null;
 const wins=d=>OVER[d]||WEEK[D(d).getDay()]||[];
 const isFree=(d,st,dur)=>!(BOOKED.some(b=>b.d===d&&st<tm(b.s)+b.m&&st+dur>tm(b.s))||(BLOCK[d]||[]).some(b=>st<tm(b[1])&&st+dur>tm(b[0])));
-function starts(d){const dur=SERVICES[svc].m,out=[],n=new Date();
+function starts(d){if(BOOKED.filter(b=>b.d===d).length>=MAXDAY)return[];const dur=SERVICES[svc].m,out=[],n=new Date();
  wins(d).forEach(w=>{for(let m=tm(w[0]);m+dur<=tm(w[1]);m+=dur)out.push(m)});
  return out.map(m=>({m,ok:isFree(d,m,dur)&&!(d===iso(n)&&m<=n.getHours()*60+n.getMinutes())}))}
 function render(){
- const sv=$('svc');sv.replaceChildren();SERVICES.forEach((s,i)=>{const b=el('button','chip'+(i===svc?' on':''),s.n+' ('+pn(s.m)+' دقیقه)');b.onclick=()=>{svc=i;slot=null;render()};sv.append(b)});
+ const sv=$('svc');sv.replaceChildren();SERVICES.forEach((s,i)=>{const b=el('button','chip'+(i===svc?' on':''),s.n+(SHOWTIME?' ('+pn(s.m)+' دقیقه)':''));b.onclick=()=>{svc=i;slot=null;render()};sv.append(b)});
  const ds=$('days');ds.replaceChildren();const t=new Date();
  for(let n=0;n<21;n++){const d=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n));if(!starts(d).some(x=>x.ok))continue;
   const b=el('button','chip'+(day===d?' on':''),fd(d));b.onclick=()=>{day=d;slot=null;render()};ds.append(b)}
- if(!ds.children.length)ds.append(el('span','mu','فعلا نوبت خالی نیست، در دایرکت بپرسید.'));
+ if(!ds.children.length)ds.append(el('span','mu','فعلا نوبت خالی نیست، پیام بدهید.'));
  const sl=$('slots');sl.replaceChildren();
  if(day&&starts(day).some(x=>x.ok))starts(day).forEach(x=>{const b=el('button','chip'+(slot===x.m?' on':''),pn(hm(x.m)));b.disabled=!x.ok;b.onclick=()=>{slot=x.m;render()};sl.append(b)});
  else sl.append(el('span','mu','ابتدا روز را انتخاب کنید'))}
 function copy(t){try{navigator.clipboard.writeText(t).catch(()=>fb(t))}catch(e){fb(t)}}
 function fb(t){const a=el('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
-function send(t){copy(t);const o=$('out');o.hidden=false;o.textContent=t;setTimeout(()=>{location.href='https://ig.me/m/'+IG},900)}
-$('go').onclick=()=>{const n=$('fn').value.trim(),p=$('fp').value.trim();
+const CH=[SMS&&['پیامک','sms'],BALE&&['بله','bale'],EITAA&&['ایتا','eitaa'],IG&&['اینستاگرام','ig']].filter(Boolean);
+function go(k,text,show){copy(text);if(show){show.hidden=false;show.textContent=text}
+ const u={sms:'sms:'+SMS+'?body='+encodeURIComponent(text),bale:'https://ble.ir/'+BALE,eitaa:'https://eitaa.com/'+EITAA,ig:'https://ig.me/m/'+IG}[k];
+ setTimeout(()=>{location.href=u},k==='sms'?100:900)}
+function btns(box,fn){CH.forEach(([n,k],i)=>{const b=el('button','btn'+(i?' o':''),n);b.onclick=()=>fn(k);box.append(b)})}
+btns($('bk'),k=>{const n=$('fn').value.trim(),p=$('fp').value.trim();
  if(!day||slot==null)return alert('روز و ساعت را انتخاب کنید.');if(!n||!p)return alert('نام و شماره تماس را بنویسید.');
- send('درخواست نوبت\nنوع کار: '+SERVICES[svc].n+'\nروز: '+fd(day)+'\nساعت: '+pn(hm(slot))+'\nنام: '+n+'\nشماره تماس: '+p+($('ft').value.trim()?'\nتوضیحات: '+$('ft').value.trim():'')+'\n(عکس مدل دلخواه / ناخن فعلی را کنار این پیام می‌فرستم)')};
-$('cg').onclick=()=>{const t=$('ct').value.trim();if(!t)return alert('درخواست مشاوره را بنویسید.');
- send('درخواست مشاوره\n'+t+'\n(عکس مدل دلخواه / ناخن فعلی را کنار این پیام می‌فرستم)')};
-$('ig').href='https://ig.me/m/'+IG;
-if(PHOTOS.length){$('galc').hidden=false;PHOTOS.forEach(f=>{const i=el('img');i.src=f;i.loading='lazy';i.alt='نمونه کار';$('gal').append(i)})}
+ go(k,'درخواست نوبت\nنوع کار: '+SERVICES[svc].n+'\nروز: '+fd(day)+'\nساعت: '+pn(hm(slot))+'\nنام: '+n+'\nشماره تماس: '+p+($('ft').value.trim()?'\nتوضیحات: '+$('ft').value.trim():'')+'\n(عکس مدل دلخواه / ناخن فعلی را می‌فرستم)',$('out'))});
+btns($('cs'),k=>{const t=$('ct').value.trim();if(!t)return alert('درخواست مشاوره را بنویسید.');
+ go(k,'درخواست مشاوره\n'+t+'\n(عکس مدل دلخواه / ناخن فعلی را می‌فرستم)')});
+const f=$('ft2');if(IG){const a=el('a','btn','پیوی اینستاگرام');a.href='https://ig.me/m/'+IG;a.target='_blank';f.append(a)}
+if(BALE){const a=el('a','btn o','بله');a.href='https://ble.ir/'+BALE;a.target='_blank';f.append(a)}
+if(EITAA){const a=el('a','btn o','ایتا');a.href='https://eitaa.com/'+EITAA;a.target='_blank';f.append(a)}
+$('nm').textContent=NAME;$('tg').textContent=TAGLINE;document.title=NAME;
+if(LOGO){const i=el('img','logo');i.src=LOGO;i.alt=NAME;$('lg').append(i)}else{const d=el('div','lg',LOGO_LETTER);$('lg').append(d)}
+(()=>{const g=$('nails'),xs=[30,90,150,210,270],hs=[44,58,62,56,40],ns='http://www.w3.org/2000/svg';
+ xs.forEach((x,i)=>{const h=hs[i],r=document.createElementNS(ns,'rect');r.setAttribute('x',x-20);r.setAttribute('y',84-h);r.setAttribute('width',40);r.setAttribute('height',h);r.setAttribute('rx',18);r.setAttribute('fill',NAILCOLORS[i%NAILCOLORS.length]);g.append(r);
+  const s=document.createElementNS(ns,'rect');s.setAttribute('x',x-13);s.setAttribute('y',90-h);s.setAttribute('width',9);s.setAttribute('height',h*.55);s.setAttribute('rx',4);s.setAttribute('fill','url(#sh)');g.append(s)})})();
+if(PHOTOS.length){$('galc').hidden=false;PHOTOS.forEach(p=>{const i=el('img');i.src=p;i.loading='lazy';i.alt='نمونه کار';$('gal').append(i)})}
 render();
 </script></body></html>
