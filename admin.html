@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>پنل مدیریت</title>
+<style>
+:root{--bg:#fdf5f7;--card:#fff;--tx:#2b2226;--mu:#8a7880;--ac:#c2547a;--ac2:#fbe6ee;--bd:#f1dfe6}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1619;--card:#272024;--tx:#f5ecef;--mu:#b0a0a7;--ac:#e8809f;--ac2:#3b2630;--bd:#3b3036}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,sans-serif;line-height:1.8}
+.w{max-width:680px;margin:0 auto;padding:14px}h1{font-size:20px}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+.mu{color:var(--mu);font-size:13px}input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin:3px 0 8px}
+.r{display:flex;gap:8px}.r>*{flex:1}.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:4px}
+.btn.o{background:var(--ac2);color:var(--ac)}.btn.s{width:auto;padding:3px 12px;font-size:13px;margin:0}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--bd);padding:6px 0;font-size:14px}
+#st{position:sticky;top:0;background:var(--ac2);color:var(--ac);padding:8px 12px;border-radius:10px;font-size:14px;min-height:20px}
+</style></head><body><div class="w">
+<h1>پنل مدیریت نوبت‌ها</h1><div id="st">آماده</div>
+
+<div class="card" id="lock"><div id="tkr"><label class="mu">کلید دسترسی گیت‌هاب (فقط بار اول)</label><input id="tk" dir="ltr" autocomplete="off"></div>
+<label class="mu" id="pl">یک رمز برای قفل این گوشی انتخاب کنید</label><input id="pin" type="password" dir="ltr">
+<button class="btn" id="go">ورود</button></div>
+
+<div id="app" hidden>
+<div class="card"><h2>نوبت‌های ثبت‌شده</h2><div id="bl"></div></div>
+
+<div class="card"><h2>افزودن نوبت</h2>
+<div class="r"><div><label class="mu">تاریخ</label><input type="date" id="ad"></div><div><label class="mu">ساعت شروع</label><input type="time" id="as" value="09:00"></div></div>
+<div class="r"><div><label class="mu">نوع کار</label><select id="av"></select></div><div><label class="mu">نام مشتری</label><input id="an"></div></div>
+<button class="btn" id="ab">ثبت نوبت</button></div>
+
+<div class="card"><h2>تنظیم یک روز</h2><label class="mu">تاریخ</label><input type="date" id="dd"><div class="mu" id="dfa"></div>
+<div class="r"><div><label class="mu">از ساعت</label><input type="time" id="df" value="09:30"></div><div><label class="mu">تا ساعت</label><input type="time" id="dt" value="14:00"></div></div>
+<button class="btn" id="b1">شروع کار این روز از «از ساعت» تا «تا ساعت»</button>
+<button class="btn o" id="b2">بستن بازه‌ی «از» تا «تا» (مثلا خاموشی یا کار فوری)</button>
+<button class="btn o" id="b3">تعطیل کل این روز (پر کردن همه‌ی نوبت‌ها)</button>
+<button class="btn o" id="b4">برگرداندن این روز به حالت عادی</button></div>
+
+<div class="card"><h2>روزهای تنظیم‌شده</h2><div id="ov"></div></div>
+<button class="btn o" id="out">خروج و پاک کردن کلید از این گوشی</button>
+</div></div>
+<script>
+const R='laya-naiil/nobat',F='data.json',SV=[['کاشت',180],['ترمیم',120],['کاور ناخن',90],['لمینت',90],['ژلیش',60],['مانیکور',60],['ریموو',40]];
+const $=i=>document.getElementById(i),fa=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'});
+const pn=s=>String(s).replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]),fd=d=>fa.format(new Date(d+'T00:00:00')),st=t=>$('st').textContent=t;
+const tm=s=>{const[a,b]=s.split(':');return +a*60+ +b},hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let tok,data,sha;const H=()=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'});
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('laya:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const U=`https://api.github.com/repos/${R}/contents/${F}`;
+async function load(){const r=await fetch(U+'?ref=main&t='+Date.now(),{headers:H()});if(!r.ok)throw new Error(r.status);const j=await r.json();sha=j.sha;
+ data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));data.booked=data.booked||[];data.block=data.block||{};data.over=data.over||{}}
+async function save(m){const r=await fetch(U,{method:'PUT',headers:H(),body:JSON.stringify({message:m,branch:'main',sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1))))})});
+ if(!r.ok){st('ذخیره نشد ('+r.status+'). اطلاعات دوباره بارگذاری شد، یک بار دیگر امتحان کنید.');try{await load()}catch(e){}render();return}
+ sha=(await r.json()).content.sha;st('ذخیره شد ✓ تا دو سه دقیقه دیگر روی سایت می‌آید');render()}
+const ovl=(d,f,t)=>data.booked.filter(b=>b.d===d&&tm(b.s)<tm(t)&&tm(b.s)+b.m>tm(f)).length;
+function render(){const b=$('bl');b.replaceChildren();const today=new Date(Date.now()-864e5).toISOString().slice(0,10);
+ data.booked.map((x,i)=>({...x,i})).filter(x=>x.d>=today).sort((a,c)=>(a.d+a.s).localeCompare(c.d+c.s)).forEach(x=>{
+  const e=document.createElement('div');e.className='it';const t=document.createElement('span');t.textContent=fd(x.d)+' | '+pn(x.s)+' تا '+pn(hm(tm(x.s)+x.m))+' | '+(x.v||'')+' '+(x.n||'');
+  const c=document.createElement('button');c.className='btn s o';c.textContent='لغو';c.onclick=()=>{if(c.dataset.s){data.booked.splice(x.i,1);save('لغو نوبت')}else{c.dataset.s=1;c.textContent='مطمئنی؟';setTimeout(()=>{c.dataset.s='';c.textContent='لغو'},3000)}};
+  e.append(t,c);b.append(e)});
+ if(!b.children.length)b.textContent='نوبتی ثبت نشده.';
+ const o=$('ov');o.replaceChildren();const mk=(d,txt,fn)=>{const e=document.createElement('div');e.className='it';const t=document.createElement('span');t.textContent=fd(d)+' | '+txt;const c=document.createElement('button');c.className='btn s o';c.textContent='حذف';c.onclick=fn;e.append(t,c);o.append(e)};
+ Object.keys(data.over).sort().forEach(d=>mk(d,data.over[d].length?'ساعت کاری: '+data.over[d].map(w=>pn(w[0])+' تا '+pn(w[1])).join('، '):'تعطیل',()=>{delete data.over[d];save('حذف تنظیم روز')}));
+ Object.keys(data.block).sort().forEach(d=>data.block[d].forEach((w,i)=>mk(d,'بسته: '+pn(w[0])+' تا '+pn(w[1]),()=>{data.block[d].splice(i,1);if(!data.block[d].length)delete data.block[d];save('حذف بازه‌ی بسته')})));
+ if(!o.children.length)o.textContent='موردی نیست.'}
+const day=()=>{const d=$('dd').value;if(!d){st('اول تاریخ را انتخاب کنید');return null}return d};
+$('dd').onchange=()=>$('dfa').textContent=$('dd').value?fd($('dd').value):'';
+const warn=(d,f,t)=>{const n=ovl(d,f,t);return n?' (توجه: '+pn(n)+' نوبت ثبت‌شده در این بازه هست، خودتان جابه‌جا یا لغوش کنید)':''};
+$('b1').onclick=()=>{const d=day();if(!d)return;data.over[d]=[[$('df').value,$('dt').value]];save('ساعت کاری روز')};
+$('b2').onclick=()=>{const d=day();if(!d)return;(data.block[d]=data.block[d]||[]).push([$('df').value,$('dt').value]);save('بستن بازه').then(()=>st($('st').textContent+warn(d,$('df').value,$('dt').value)))};
+$('b3').onclick=()=>{const d=day();if(!d)return;data.over[d]=[];save('تعطیلی روز').then(()=>st($('st').textContent+warn(d,'00:00','23:59')))};
+$('b4').onclick=()=>{const d=day();if(!d)return;delete data.over[d];delete data.block[d];save('عادی کردن روز')};
+$('ab').onclick=()=>{const d=$('ad').value,s=$('as').value;if(!d||!s)return st('تاریخ و ساعت را وارد کنید');const v=SV[$('av').selectedIndex];
+ data.booked.push({d,s,m:v[1],v:v[0],n:$('an').value.trim()});$('an').value='';save('نوبت جدید')};
+SV.forEach(v=>{const o=document.createElement('option');o.textContent=v[0];$('av').append(o)});
+if(localStorage.getItem('ph')){$('tkr').hidden=true;$('pl').textContent='رمز'}
+$('go').onclick=async()=>{const pin=$('pin').value;if(!pin)return st('رمز را وارد کنید');const h=localStorage.getItem('ph');
+ if(h){if(await hash(pin)!==h)return st('رمز اشتباه است');tok=localStorage.getItem('tk')}
+ else{tok=$('tk').value.trim();if(!tok)return st('کلید گیت‌هاب را وارد کنید')}
+ try{await load()}catch(e){return st('ورود نشد: کلید معتبر نیست یا اینترنت/فیلترشکن قطع است ('+e.message+')')}
+ if(!h){localStorage.setItem('ph',await hash(pin));localStorage.setItem('tk',tok)}
+ $('lock').hidden=true;$('app').hidden=false;st('وارد شدید');render()};
+$('out').onclick=()=>{localStorage.removeItem('ph');localStorage.removeItem('tk');location.reload()};
+</script></body></html>

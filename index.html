@@ -47,8 +47,9 @@ label{font-size:14px;color:var(--mu)}
 <div style="margin-top:16px"><label>نام و نام خانوادگی</label><input id="fn">
 <label>شماره تماس</label><input id="fp" type="tel" dir="ltr" style="text-align:right">
 <label>توضیحات (مدل دلخواه، وضعیت ناخن فعلی)</label><textarea id="ft" rows="3"></textarea>
+<div class="box" id="dep" hidden></div>
 <div class="st">ارسال درخواست نوبت از طریق:</div><div class="btns" id="bk"></div>
-<div class="mu" style="margin-top:8px">متن رزرو آماده می‌شود. عکس مدل دلخواه یا ناخن خودتان را کنار پیام بفرستید. نوبت‌ها یک روز قبل، بعد از بررسی برنامه‌ی قطعی برق، تأیید می‌شوند.</div>
+<div class="mu" style="margin-top:8px">متن رزرو آماده می‌شود. عکس مدل دلخواه یا ناخن خودتان را کنار پیام بفرستید. تا وقتی نوبت تأیید نشده، ساعت برای شما نگه داشته نمی‌شود. ساعت‌های تأییدشده از سایت حذف می‌شوند. نوبت‌ها یک روز قبل، بعد از بررسی برنامه‌ی قطعی برق، تأیید نهایی می‌شوند.</div>
 <div class="box" id="out" hidden></div></div></div>
 
 <div class="card"><h2>مشاوره</h2>
@@ -64,6 +65,9 @@ const TAGLINE='کاشت | ترمیم | ژلیش | لمینت — سمنان';
 const LOGO='logo.png';                    // اسم فایل لوگو یا خالی برای حرف اول اسم
 const LOGO_LETTER='ل';
 // راه‌های ارتباط: هر کدام را که ندارید خالی بگذارید تا دکمه‌اش نیاید
+const DEPOSIT='۱۰۰ هزار تومان';    // مبلغ بیعانه، مثلا '۱۰۰ هزار تومان' (خالی = بدون بیعانه)
+const CARD='6280 2313 3783 1944';       // شماره کارت
+const CARDNAME='لعیا ذلفقاری';   // نام صاحب کارت
 const SMS='';       // شماره پیامک، مثل '09121234567'
 const BALE='laya_zoli';      // آیدی بله، بدون @
 const EITAA='';     // آیدی ایتا، بدون @
@@ -80,7 +84,7 @@ const BLOCK={/* '2026-12-20':[['14:00','16:00']] */};
 // نوبت‌های رزروشده: روز، ساعت شروع، مدت به دقیقه
 const BOOKED=[/* {d:'2026-12-20',s:'09:00',m:90} */];
 // عکس نمونه‌کار: اسم فایل‌هایی که در همین مخزن آپلود کردید
-const PHOTOS=[/* 'n1.jpg','n2.jpg','n3.jpg' */];
+const PHOTOS=['n1.jpg','n2.jpg','n3.jpg'];
 // رنگ لاک‌های تزئینی بالای صفحه
 const NAILCOLORS=['#e8809f','#c2547a','#f4c2d3','#9b2c55','#f7a8c0'];
 /* ======================================================== */
@@ -113,7 +117,7 @@ function go(k,text,show){copy(text);if(show){show.hidden=false;show.textContent=
 function btns(box,fn){CH.forEach(([n,k],i)=>{const b=el('button','btn'+(i?' o':''),n);b.onclick=()=>fn(k);box.append(b)})}
 btns($('bk'),k=>{const n=$('fn').value.trim(),p=$('fp').value.trim();
  if(!day||slot==null)return alert('روز و ساعت را انتخاب کنید.');if(!n||!p)return alert('نام و شماره تماس را بنویسید.');
- go(k,'درخواست نوبت\nنوع کار: '+SERVICES[svc].n+'\nروز: '+fd(day)+'\nساعت: '+pn(hm(slot))+'\nنام: '+n+'\nشماره تماس: '+p+($('ft').value.trim()?'\nتوضیحات: '+$('ft').value.trim():'')+'\n(عکس مدل دلخواه / ناخن فعلی را می‌فرستم)',$('out'))});
+ go(k,'درخواست نوبت\nنوع کار: '+SERVICES[svc].n+'\nروز: '+fd(day)+'\nساعت: '+pn(hm(slot))+'\nنام: '+n+'\nشماره تماس: '+p+($('ft').value.trim()?'\nتوضیحات: '+$('ft').value.trim():'')+(CARD?'\nرسید واریز بیعانه را همین‌جا می‌فرستم':'')+'\n(عکس مدل دلخواه / ناخن فعلی را می‌فرستم)',$('out'))});
 btns($('cs'),k=>{const t=$('ct').value.trim();if(!t)return alert('درخواست مشاوره را بنویسید.');
  go(k,'درخواست مشاوره\n'+t+'\n(عکس مدل دلخواه / ناخن فعلی را می‌فرستم)')});
 const f=$('ft2');if(IG){const a=el('a','btn','پیوی اینستاگرام');a.href='https://ig.me/m/'+IG;a.target='_blank';f.append(a)}
@@ -125,5 +129,7 @@ if(LOGO){const i=el('img','logo');i.src=LOGO;i.alt=NAME;$('lg').append(i)}else{c
  xs.forEach((x,i)=>{const h=hs[i],r=document.createElementNS(ns,'rect');r.setAttribute('x',x-20);r.setAttribute('y',84-h);r.setAttribute('width',40);r.setAttribute('height',h);r.setAttribute('rx',18);r.setAttribute('fill',NAILCOLORS[i%NAILCOLORS.length]);g.append(r);
   const s=document.createElementNS(ns,'rect');s.setAttribute('x',x-13);s.setAttribute('y',90-h);s.setAttribute('width',9);s.setAttribute('height',h*.55);s.setAttribute('rx',4);s.setAttribute('fill','url(#sh)');g.append(s)})})();
 if(PHOTOS.length){$('galc').hidden=false;PHOTOS.forEach(p=>{const i=el('img');i.src=p;i.loading='lazy';i.alt='نمونه کار';$('gal').append(i)})}
-render();
+if(CARD){const d=$('dep');d.hidden=false;d.textContent='برای قطعی شدن نوبت، بیعانه'+(DEPOSIT?' '+DEPOSIT:'')+' را به کارت '+CARD+(CARDNAME?' به نام '+CARDNAME:'')+' واریز کنید و رسید را همراه پیام درخواست در بله یا اینستاگرام بفرستید. نوبت با اولین رسید معتبر قطعی می‌شود.';
+ const c=el('button','btn o','کپی شماره کارت');c.style.marginTop='8px';c.onclick=()=>{copy(CARD.replace(/\D/g,''));c.textContent='کپی شد ✓'};d.after(c)}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{BOOKED.push(...(j.booked||[]));Object.assign(BLOCK,j.block||{});Object.assign(OVER,j.over||{})}).catch(()=>{}).finally(render);
 </script></body></html>
